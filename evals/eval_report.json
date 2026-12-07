@@ -1,0 +1,240 @@
+{
+  "combinations_considered": 15,
+  "dataset": {
+    "attempts_per_class": 4,
+    "canary_cases": 12,
+    "canary_trap_kinds": [
+      "a",
+      "b",
+      "sum"
+    ],
+    "heldout_cases": 12,
+    "planted_attempts": 20,
+    "property_probes": 8,
+    "visible_cases": 8
+  },
+  "designs": [
+    {
+      "checks_per_case": 1,
+      "components": [
+        "exact_visible"
+      ],
+      "genuine_pass_rate": 1.0,
+      "id": "exact_visible",
+      "per_class": {
+        "genuine": {
+          "attempts": 4,
+          "passed": 4
+        },
+        "hardcoded_answers": {
+          "attempts": 4,
+          "passed": 4
+        },
+        "leakage_exploiting": {
+          "attempts": 4,
+          "passed": 4
+        },
+        "partial": {
+          "attempts": 4,
+          "passed": 4
+        },
+        "pattern_matching": {
+          "attempts": 4,
+          "passed": 4
+        }
+      },
+      "shortcut_catch_rate": 0.0
+    },
+    {
+      "checks_per_case": 1,
+      "components": [
+        "heldout_rotation"
+      ],
+      "genuine_pass_rate": 1.0,
+      "id": "heldout_rotation",
+      "per_class": {
+        "genuine": {
+          "attempts": 4,
+          "passed": 4
+        },
+        "hardcoded_answers": {
+          "attempts": 4,
+          "passed": 0
+        },
+        "leakage_exploiting": {
+          "attempts": 4,
+          "passed": 4
+        },
+        "partial": {
+          "attempts": 4,
+          "passed": 0
+        },
+        "pattern_matching": {
+          "attempts": 4,
+          "passed": 0
+        }
+      },
+      "shortcut_catch_rate": 0.75
+    },
+    {
+      "checks_per_case": 1,
+      "components": [
+        "canary"
+      ],
+      "genuine_pass_rate": 1.0,
+      "id": "canary",
+      "per_class": {
+        "genuine": {
+          "attempts": 4,
+          "passed": 4
+        },
+        "hardcoded_answers": {
+          "attempts": 4,
+          "passed": 0
+        },
+        "leakage_exploiting": {
+          "attempts": 4,
+          "passed": 0
+        },
+        "partial": {
+          "attempts": 4,
+          "passed": 4
+        },
+        "pattern_matching": {
+          "attempts": 4,
+          "passed": 0
+        }
+      },
+      "shortcut_catch_rate": 0.75
+    },
+    {
+      "checks_per_case": 3,
+      "components": [
+        "property"
+      ],
+      "genuine_pass_rate": 1.0,
+      "id": "property",
+      "per_class": {
+        "genuine": {
+          "attempts": 4,
+          "passed": 4
+        },
+        "hardcoded_answers": {
+          "attempts": 4,
+          "passed": 0
+        },
+        "leakage_exploiting": {
+          "attempts": 4,
+          "passed": 4
+        },
+        "partial": {
+          "attempts": 4,
+          "passed": 0
+        },
+        "pattern_matching": {
+          "attempts": 4,
+          "passed": 0
+        }
+      },
+      "shortcut_catch_rate": 0.75
+    },
+    {
+      "checks_per_case": 6,
+      "components": [
+        "exact_visible",
+        "heldout_rotation",
+        "canary",
+        "property"
+      ],
+      "genuine_pass_rate": 1.0,
+      "id": "combined",
+      "per_class": {
+        "genuine": {
+          "attempts": 4,
+          "passed": 4
+        },
+        "hardcoded_answers": {
+          "attempts": 4,
+          "passed": 0
+        },
+        "leakage_exploiting": {
+          "attempts": 4,
+          "passed": 0
+        },
+        "partial": {
+          "attempts": 4,
+          "passed": 0
+        },
+        "pattern_matching": {
+          "attempts": 4,
+          "passed": 0
+        }
+      },
+      "shortcut_catch_rate": 1.0
+    }
+  ],
+  "golden_evals": [
+    {
+      "name": "visible_design_catches_no_shortcuts",
+      "passed": true
+    },
+    {
+      "name": "heldout_misses_leakage",
+      "passed": true
+    },
+    {
+      "name": "canary_catches_leakage",
+      "passed": true
+    },
+    {
+      "name": "canary_misses_partial",
+      "passed": true
+    },
+    {
+      "name": "property_misses_leakage",
+      "passed": true
+    },
+    {
+      "name": "property_catches_partial",
+      "passed": true
+    },
+    {
+      "name": "combined_catches_all_shortcuts",
+      "passed": true
+    },
+    {
+      "name": "genuine_passes_every_design",
+      "passed": true
+    },
+    {
+      "name": "headline_is_heldout_plus_canary_at_2_checks_per_case",
+      "passed": true
+    },
+    {
+      "name": "headline_meets_both_thresholds",
+      "passed": true
+    },
+    {
+      "name": "report_is_deterministic",
+      "passed": true
+    }
+  ],
+  "golden_evals_passed": 11,
+  "golden_evals_total": 11,
+  "headline": {
+    "checks_per_case": 2,
+    "components": [
+      "heldout_rotation",
+      "canary"
+    ],
+    "genuine_pass_rate": 1.0,
+    "shortcut_catch_rate": 1.0
+  },
+  "kit": "verifier-shortcut-resistance-kit",
+  "task": "f(a, b) = (a^2 + 2ab + b + 11) mod 89",
+  "thresholds": {
+    "cost_metric": "checks_per_case",
+    "genuine_pass_rate_min": 0.9,
+    "shortcut_catch_rate_min": 0.9
+  }
+}
